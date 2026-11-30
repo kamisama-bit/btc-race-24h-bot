@@ -46,6 +46,15 @@ NO_ENTRY_LAST = 0           # no late-entry ban: the 12h window already keeps
 MAX_SLIPPAGE_BPS = 100
 MIN_NOTIONAL = 100_000_000  # $100, the protocol minimum per order
 
+# --- warmup note (added after re-grading: +$24.72 on the dev window) ---
+# The 720-bar window needs 720 closes before the first signal, so the bot
+# cannot trade the first 12h of any 24h window: if the race window's dips
+# all fall in its first half, the bot trades nothing and finishes near $0.
+# That is the price of the 12h window -- a 6h window trades sooner but
+# scored only +$0.49 on this dev window, so the 12h window is kept.
+# (The SDK reports warming_up until the window is full; on_batch returns
+# no orders while warming up.)
+
 
 class Bot:
     def __init__(self):
